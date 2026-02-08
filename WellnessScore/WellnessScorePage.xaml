@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WellnessScore.WellnessScorePage"
+             Title="WellnessScore">
+
+
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto"
+              ColumnDefinitions="*,*"
+              Margin="20"
+              RowSpacing="18"
+              ColumnSpacing="20">
+
+            <!-- Title -->
+            <Label Text="Daily WellnessScore"
+                   Grid.Row="0"
+                   Grid.Column="0"
+                   Grid.ColumnSpan="2"
+                   FontSize="Large"
+                   FontAttributes="Bold"
+                   TextColor="#0a0e29" />
+
+            <!-- Gender Selection -->
+            <Frame Grid.Row="1"
+                   Grid.Column="0"
+                   Padding="20"
+                   CornerRadius="15"
+                   HasShadow="True"
+                   BorderColor="#0a0e29"
+                   x:Name="FrameMale">
+                <VerticalStackLayout Spacing="10">
+                    <Image Source="male"
+                           HeightRequest="100" />
+                    <Label Text="Male"
+                           HorizontalOptions="Center"
+                           FontSize="Body" />
+                </VerticalStackLayout>
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer x:Name="TapMale"
+                                          Tapped="TapMale_Tapped" />
+                </Frame.GestureRecognizers>
+            </Frame>
+
+            <Frame Grid.Row="1"
+                   Grid.Column="1"
+                   Padding="20"
+                   CornerRadius="15"
+                   HasShadow="True"
+                   BorderColor="#fdfdfd"
+                   x:Name="FrameFemale">
+                <VerticalStackLayout Spacing="10">
+                    <Image Source="female"
+                           HeightRequest="100" />
+                    <Label Text="Female"
+                           HorizontalOptions="Center"
+                           FontSize="Body" />
+                </VerticalStackLayout>
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer x:Name="TapFemale"
+                                          Tapped="TapFemale_Tapped" />
+                </Frame.GestureRecognizers>
+            </Frame>
+
+            <!-- Sleep -->
+            <VerticalStackLayout Grid.Row="2"
+                                 Grid.Column="0"
+                                 Grid.ColumnSpan="2"
+                                 Spacing="6">
+                <Label Text="Sleep Hours (last night)"
+                       HorizontalOptions="Center"
+                       FontSize="Body" />
+                <Slider x:Name="SliderSleep"
+                        Minimum="0"
+                        Maximum="12"
+                        Value="7"
+                        ValueChanged="Slider_ValueChanged" />
+                <Label HorizontalOptions="Center"
+                       FontSize="Medium"
+                       FontAttributes="Bold"
+                       Text="{Binding Source={x:Reference SliderSleep}, Path=Value, StringFormat='{}{0:F1} h'}" />
+            </VerticalStackLayout>
+
+            <!-- Stress -->
+            <VerticalStackLayout Grid.Row="3"
+                                 Grid.Column="0"
+                                 Grid.ColumnSpan="2"
+                                 Spacing="6">
+                <Label Text="Stress Level (0 calm - 10 stressed)"
+                       HorizontalOptions="Center"
+                       FontSize="Body" />
+                <Slider x:Name="SliderStress"
+                        Minimum="0"
+                        Maximum="10"
+                        Value="4"
+                        ValueChanged="Slider_ValueChanged" />
+                <Label HorizontalOptions="Center"
+                       FontSize="Medium"
+                       FontAttributes="Bold"
+                       Text="{Binding Source={x:Reference SliderStress}, Path=Value, StringFormat='{}{0:F1}'}" />
+            </VerticalStackLayout>
+
+            <!-- Activity -->
+            <VerticalStackLayout Grid.Row="4"
+                                 Grid.Column="0"
+                                 Grid.ColumnSpan="2"
+                                 Spacing="6">
+                <Label Text="Activity Minutes (today)"
+                       HorizontalOptions="Center"
+                       FontSize="Body" />
+                <Slider x:Name="SliderActivity"
+                        Minimum="0"
+                        Maximum="120"
+                        Value="30"
+                        ValueChanged="Slider_ValueChanged" />
+                <Label HorizontalOptions="Center"
+                       FontSize="Medium"
+                       FontAttributes="Bold"
+                       Text="{Binding Source={x:Reference SliderActivity}, Path=Value, StringFormat='{}{0:F0} min'}" />
+            </VerticalStackLayout>
+
+            <!-- Result Card -->
+            <Frame Grid.Row="5"
+                   Grid.Column="0"
+                   Grid.ColumnSpan="2"
+                   Padding="18"
+                   CornerRadius="15"
+                   HasShadow="True"
+                   BorderColor="#0a0e29">
+
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="WellnessScore"
+                           FontSize="Body"
+                           TextColor="#0a0e29"
+                           HorizontalOptions="Center" />
+
+                    <Label x:Name="LblWellnessScore"
+                           Text="0"
+                           FontSize="48"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"
+                           TextColor="#0a0e29" />
+
+                    <Label x:Name="LblWellnessStatus"
+                           Text="Status: -"
+                           FontSize="Medium"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center" />
+
+                    <Label x:Name="LblWellnessRecommendation"
+                           Text="Recommendation will appear here."
+                           FontSize="Body"
+                           LineBreakMode="WordWrap" />
+                </VerticalStackLayout>
+            </Frame>
+
+        </Grid>
+    </ScrollView>
+</ContentPage>
