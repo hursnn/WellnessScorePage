@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WellnessScore.ResultPage"
+             Title="Results">
+
+    <VerticalStackLayout Padding="20" Spacing="14">
+        <Label Text="Wellness Result"
+               FontSize="22"
+               FontAttributes="Bold" />
+
+        <Label x:Name="ScoreLabel"
+               FontSize="44"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+
+        <Label x:Name="StatusLabel"
+               FontSize="18"
+               HorizontalOptions="Center" />
+
+        <Label x:Name="SummaryLabel"
+               FontSize="14"
+               TextColor="#555555"
+               HorizontalOptions="Center" />
+
+        <Button Text="Recommendations"
+                HeightRequest="44"
+                CornerRadius="10"
+                Clicked="OnRecommendationsClicked" />
+
+        <Button Text="Back to Inputs"
+                HeightRequest="44"
+                CornerRadius="10"
+                Clicked="OnBackToInputsClicked" />
+    </VerticalStackLayout>
+</ContentPage>

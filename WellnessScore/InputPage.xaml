@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WellnessScore.InputPage"
+             Title="Inputs">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+
+            <Label Text="User Inputs"
+                   FontSize="22"
+                   FontAttributes="Bold" />
+
+            <!-- Gender selection -->
+            <Label Text="Gender"
+                   FontSize="16"
+                   FontAttributes="Bold" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <!-- Male -->
+                <Border x:Name="MaleBorder"
+                        Grid.Column="0"
+                        StrokeThickness="2"
+                        Stroke="#DDDDDD"
+                        BackgroundColor="White"
+                        Padding="8">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+
+                    <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                        <Image Source="male.png" HeightRequest="90" />
+                        <Label Text="Male" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnMaleTapped" />
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <!-- Female -->
+                <Border x:Name="FemaleBorder"
+                        Grid.Column="1"
+                        StrokeThickness="2"
+                        Stroke="#DDDDDD"
+                        BackgroundColor="White"
+                        Padding="8">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+
+                    <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                        <Image Source="female.png" HeightRequest="90" />
+                        <Label Text="Female" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnFemaleTapped" />
+                    </Border.GestureRecognizers>
+                </Border>
+            </Grid>
+
+            <!-- Sleep -->
+            <Label Text="Sleep Hours (last night)"
+                   FontSize="16"
+                   FontAttributes="Bold" />
+
+            <Slider x:Name="SleepSlider"
+                    Minimum="0"
+                    Maximum="12"
+                    Value="7"
+                    ValueChanged="OnSleepChanged" />
+            <Label x:Name="SleepValueLabel"
+                   Text="7.0 h"
+                   HorizontalOptions="Center" />
+
+            <!-- Stress -->
+            <Label Text="Stress Level"
+                   FontSize="16"
+                   FontAttributes="Bold" />
+
+            <Slider x:Name="StressSlider"
+                    Minimum="0"
+                    Maximum="10"
+                    Value="4"
+                    ValueChanged="OnStressChanged" />
+
+            <Label x:Name="StressValueLabel"
+                   Text="4"
+                   HorizontalOptions="Center" />
+
+            <Label Text="0 = very calm, 10 = very stressed"
+                   FontSize="12"
+                   TextColor="Gray"
+                   HorizontalOptions="Center" />
+
+            <!-- Activity -->
+            <Label Text="Activity Minutes (today)"
+                   FontSize="16"
+                   FontAttributes="Bold" />
+
+            <Slider x:Name="ActivitySlider"
+                    Minimum="0"
+                    Maximum="120"
+                    Value="30"
+                    ValueChanged="OnActivityChanged" />
+
+            <Label x:Name="ActivityValueLabel"
+                   Text="30 min"
+                   HorizontalOptions="Center" />
+
+            <!-- Next -->
+            <Button Text="Next"
+                    HeightRequest="44"
+                    CornerRadius="10"
+                    Clicked="OnNextClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
+
